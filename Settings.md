@@ -1,4 +1,5 @@
-`licsalert_settings = {"baseline_end"        : "20170101",                               # end baseline stage at YYYYMMDD, need to be before the last acquisition of LiCSAlert will never monitoring anyhting.  
+```python 
+licsalert_settings = {"baseline_end"        : "20170101",                               # end baseline stage at YYYYMMDD, need to be before the last acquisition of LiCSAlert will never monitoring anyhting.  
                       "figure_intermediate" : False,                             # if set to True, a figure is produced for all time steps in the monitoring data, which can be time consuming.  
                       "figure_type"         : 'both',                             # either 'window' or 'png' (to save as pngs), or 'both'
                       "downsample_run"      : 0.5,                                     # data can be downsampled to speed things up
@@ -23,4 +24,4 @@ licsbas_settings = {"filtered"               : False,
                     "date_end"              : None,
                     'mask_type'             : 'licsbas',                        # "dem" or "licsbas"
                     'crop_pixels'           : None}
-`
+```
