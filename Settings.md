@@ -11,7 +11,13 @@ licsalert_settings = {"baseline_end"        : "20170101",
 ```
 
 1. baseline_end
-    test
+    1. Format: yyyymmdd
+    2. The time series is divided into an initial baseline stage during which normal behaviour is characterised (and ICA performed), and then a monitoring stage.  This date sets when the switch from one to the other occurs.  
+
+
+
+
+
 
 
 
