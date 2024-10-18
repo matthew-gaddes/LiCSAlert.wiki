@@ -2,7 +2,8 @@
 
 1. [Installation]()
 2. LiCSAlert_monitoring_mode()
-   - [settings]()
+   - [Data importing]()
+   - [Settings]()
    - [Choosing the number of sources]()
    - [ICASAR results]()
    - [LiCSAlert figure]()
