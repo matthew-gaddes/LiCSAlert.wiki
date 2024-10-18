@@ -2,7 +2,7 @@
 
 1. [Installation]()
 2. LiCSAlert_monitoring_mode()
-   - [Data importing]()
+   - [Data importing](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
    - [Settings]()
    - [Choosing the number of sources]()
    - [ICASAR results]()
