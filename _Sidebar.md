@@ -1,6 +1,6 @@
 # Pages
 
-1. [Installation]()
+1. [Installation](https://github.com/matthew-gaddes/LiCSAlert/wiki/Installation)
 2. LiCSAlert_monitoring_mode()
    - [Data importing](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
    - [Settings]()
