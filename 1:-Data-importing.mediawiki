@@ -1,0 +1,81 @@
+LiCSAlert can import data from:
+1. A LiCSBAS directory.  
+2. A LiCSBAS time series stored in the COMET Volcano Portal .json format.    
+3. An AllignSAR datacube.  
+4. The data as an argument.  
+
+Via the import_insar_data that licsalert_monitoring_mode() calls:  Only one data form should be provided to licsalert_monitoring_mode():
+
+```python
+def LiCSAlert_monitoring_mode(
+        outdir, region, volcano,                                              
+        licsbas_dir = None,
+        licsbas_jasmin_dir = None,
+        data_as_arg = None,
+        alignsar_dc = None,
+        licsalert_settings = None, 
+        icasar_settings = None, 
+        licsbas_settings = None,
+        licsalert_pkg_dir = None,
+        ):   
+```
+
+# 1. licsbas_dir
+
+```python
+            print(f"LiCSAlert is opening a LiCSBAS directory.  ")
+            # if there are no licsbas settings, set them to the default.  
+            if licsbas_settings == None:
+                licsbas_settings = {"filtered"              : False,
+                                    "date_start"            : None,
+                                    "date_end"              : None,
+                                    'mask_type'             : 'licsbas',
+                                    'crop_pixels'           : None}
+            displacement_r3, tbaseline_info = LiCSBAS_to_LiCSAlert(
+                licsbas_dir,
+                figures=True,
+                n_cols=5,                              
+                **licsbas_settings,
+                )
+```
+
+
+# 2. licsbas_jasmin_dir
+This is handled by the below function, and is not intended for use by users outside of COMET.  
+```python3
+        products = LiCSBAS_json_to_LiCSAlert(
+            licsbas_jasmin_dir / region / f"{volcano}.json",
+            licsbas_settings['crop_side_length'], 
+            licsbas_settings['mask_type']
+            )          
+        
+        (displacement_r2, _, tbaseline_info, ref_xy, 
+          licsbas_json_creation_time) = products
+```
+
+
+# 3. algindar_dc
+If the time seres is stored as an AlignSAR datacube ([AlignSAR (ESA)](https://eo4society.esa.int/projects/alignsar/)), these can be opened by LiCSAlert:
+
+```python
+            print(f"LiCSAlert is opening a an AlignSAR data cube.  ")
+            ts = AlignSAR_to_LiCSAlert(alignsar_dc, )
+            displacement_r2, tbaseline_info = ts
+```
+
+# 4. data_as_arg
+
+If a time series has been prepared using a different approach (or the user simply has a collection on unwrapped interferograms), these can be provided to LiCSAlert:
+
+```python
+            print(f"LiCSAlert is using data that was passed to the function as an argument  ")
+            displacement_r3 = data_as_arg['displacement_r3']
+            tbaseline_info = data_as_arg["tbaseline_info"]
+```
+
+displacement_r3 must contain:
+
+and tbaseline_info must contain:
+
+
+
