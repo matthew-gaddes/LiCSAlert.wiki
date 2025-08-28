@@ -2,10 +2,15 @@
 
 1. [Installation](https://github.com/matthew-gaddes/LiCSAlert/wiki/Installation)
 2. LiCSAlert_monitoring_mode()
-   - [Data importing](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
-   - [Settings]()
-   - [Choosing the number of sources]()
+   - [Settings](https://github.com/matthew-gaddes/LiCSAlert/wiki/Input-Arguments)
+   - [Data](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
+
+3. Adjusting settings
+   - [Pixel Selection]()
    - [ICASAR results]()
    - [LiCSAlert figure]()
    - [For COMET Users]()
+
+
+
 3. [licsalert_interactive_figure()]()
