@@ -145,7 +145,7 @@ _Controls how tight natural clusters in the original space are in the embedded s
 
 ## `ica_param`
 Default: `(1e-2, 150)`
-FastICA parameters `(tolerance, max_iter)`.
+FastICA parameters `(tolerance, max_iter)`. These parameters control how the FastICA algorithm tries to converge on a set of ICs.  Lower tolerance values make this less likely to happen, and increasing the max_iter allows for more iterations to try to achieve this.  
 
 ## `hdbscan_param`
 Default: `(100, 10)`
@@ -167,19 +167,45 @@ _The simplest intuition for what min_samples does is provide a measure of how co
 
 
 ## `ifgs_format`
-Default: `cum`
-
+Default: `cum'. 
 Interferogram set: `'all'`, `'inc'` (incremental), or `'cum'` (cumulative vs first acquisition).
+To calculate the ICs, the algorithm can use either the incremental 
+
+# Interferogram selection modes
+
+Given **N** SAR acquisitions `I₁, I₂, …, Iₙ` (ordered by time), these are the three common strategies to build interferograms (IFGs).
+
+> **Mapping to settings (if applicable):**  
+> `inc` = Daisy chain • `cum` = Cumulative (relative to first) • `all` = All pairs
+
+
+---
+
+## 1) Daisy chain (adjacent pairs)
+
+Build IFGs only between **consecutive** acquisitions.
+
+- **Pairs:**  
+  \[
+  \{(I_1,I_2), (I_2,I_3), \dots, (I_{n-1}, I_n)\}
+  \]
+- **Count:** \(N-1\)
+
+**Example (N = 5):**  
+`(I1, I2), (I2, I3), (I3, I4), (I4, I5)`
+
+```mermaid
+graph LR
+  I1 --> I2 --> I3 --> I4 --> I5
+
 
 ## `sica_tica`
 Default: `sica`
-
-Selects the ICA variant.
+Selects the ICA variant (either spatial or temporal).  For sICA, spatially independent sources are recovered (i.e. each source image is independent).  For tICA, temporally independent sources are recovered (i.e. each cumulative time course is independent).  
 
 ## `load_fastICA_results`
 Default: `True`
-
-Reuse cached FastICA outputs if available (faster reruns).
+Load the results of running FastICA multiple times.  Allows for the interactive IC selection tool to be adjusted without having to repeat the computationally expensive multiple ICA runs (for multiple number of principal components).  
 
 ---
 
@@ -187,25 +213,22 @@ Reuse cached FastICA outputs if available (faster reruns).
 
 ## `filtered`
 Default: `False`
-
-Use filtered LiCSBAS products if available.
+Either use the filtered or unfiltered LiCSBAS results.  
 
 ## `date_start`
 Default: `None`
-
-First acquisition to include (YYYYMMDD). `None` = earliest available.
+First acquisition to include (YYYYMMDD). `None` = earliest available.  Crops the start of the time series in time.  
 
 ## `date_end`
 Default: `None`
 
-Last acquisition to include (YYYYMMDD). `None` = latest available.
+Last acquisition to include (YYYYMMDD). `None` = latest available.  Crops the end of the time series in time.  
 
 ## `mask_type`
 Default: `licsbas`
-
 Mask source: `'dem'` or `'licsbas'`.
+If 'dem', only the water pixels are masked.  If 'licsbas', the LiCSBAS mask is also applied (which masks pixels of low confidence based on several metricss).  
 
 ## `crop_pixels`
 Default: `None`
-
-Crop margin in pixels (e.g., single int or `(top, right, bottom, left)` depending on your loader).
+Crop margin in pixels (e.g., single int or `(top, right, bottom, left)`.  Crops the input data in space.  
