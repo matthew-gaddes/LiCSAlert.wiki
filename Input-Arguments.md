@@ -103,19 +103,28 @@ Scales the inset incremental/cumulative interferograms along the top of the figu
 <img width="1457" height="237" alt="image" src="https://github.com/user-attachments/assets/86afd43a-ad17-446d-8be0-e789b8d8b669" />
 
 
-
-
 ---
 
 # `icasar_settings`
 
-## `n_pca_comp_start`
-Default: `6`
+## `n_pca_comp_start`  /  `n_pca_comp_stop`
+Default: `6` /  Default: `7`
+
+Principal component analysis (PCA) is used to reduce the dimensionality of the input data (e.g. 300) to the number of sources sought (e.g. 6).  In the case that the number of sources is known, this can be set easily.  However, for most InSAR cases, this is not known, and can have a large affect on the recovered ICs.  By setting a range (e.g. lower = 4, upper = 10), the ICs for each case are computed (which can be slow), before a user can then quickly explore how this changes the resulting ICs using the interactive figure.  
+
+E.g.  with 6 PCs selected (top left slider), one PC is greyed out:
+<img  alt="image" src="https://github.com/user-attachments/assets/e7687ad3-1fa5-4b37-a8b4-3c2414832de2" />
+
+
+And with 7:
+<img  alt="image" src="https://github.com/user-attachments/assets/3a451114-c546-468c-9d0b-cd0b021f21a4" />
+
+
 
 Lower bound of principal components to test.
 
-## `n_pca_comp_stop`
-Default: `7`
+## 
+
 
 Upper bound of principal components to test.
 
