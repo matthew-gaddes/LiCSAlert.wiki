@@ -78,22 +78,32 @@ Spatial downsampling applied to the cumulative and incremental interferograms th
 
 ## `residual_type`
 Default: `cumulative`
-At each time setp, the 
+At each time step, the an inversion is performed to fit the incremental displacements using the ICs.  The residual of this inversion is recorded for each time step, and cumulatively summed through time for each pixel (producing an n_times x ny x nx data cube).  
 
-Residual shown in the lower plot: `'cumulative'` or `'window'`.
+If this is set to cumulative, the single residual value is the mean of the slice of the data cube for that time.  
+If this is set to window, the residual is the ratio of the maximum residual in a window (e.g. 20 x 20 pixels) against the mean residual for all windows (tiling across the slice of the data cube).  This option can be used if there is a small but large residual that would not other wise contribute to the mean of the slice significantly.  
+
+An example of the residual_type set to 'cumulative':
 
 <img alt="image" src="https://github.com/user-attachments/assets/e4d40623-3a3c-4cfd-95f2-a219870a701a" />
 
 
 ## `t_recalculate`
 Default: `40`
+For the cumulative time courses and residuals, a linear trend is fitted through this, before extrapolating it one point into the future and calculating the distance the next time point lies from this line.  By setting t_recalculate to be higher, more subtle deviations from it become apparent.  
 
-Number of acquisitions used when recalculating lines of best fit.
+An example of the lines of best fit.  Note that these are calculated at each time step, but only ever t_recalculate is shown to ensure that they do not overlap:
+
+<img  alt="image" src="https://github.com/user-attachments/assets/333d87ba-d1e3-4c4a-a78e-ad23b934fb49" />
+
 
 ## `inset_ifgs_scaling`
 Default: `15`
+Scales the inset incremental/cumulative interferograms along the top of the figure and can be used to improve formatting for scenes with unusual aspect ratios:
+<img width="1457" height="237" alt="image" src="https://github.com/user-attachments/assets/86afd43a-ad17-446d-8be0-e789b8d8b669" />
 
-Scales the inset incremental/cumulative IFGs (smaller → larger insets).
+
+
 
 ---
 
