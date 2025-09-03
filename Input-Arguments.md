@@ -57,27 +57,33 @@ An example of the output when set to False (left), or True (right):
 <img alt="image" src="https://github.com/user-attachments/assets/99a34b18-bebb-46d3-9cff-28fd4b8c5de4" />
  
 
-If `True`, saves a figure for every time step (slow, many files).
 
 ## `figure_type`
 Default: `both`
-
 How to render figures: `'window'`, `'png'`, or `'both'`.
 
 ## `downsample_run`
 Default: `0.5`
+Spatial downsampling applied before processing to speed computation.  This factor is applied in both x and y, so a factor of 0.5 will results in 0.25 as many pixels.  
 
-Spatial downsampling applied before processing to speed computation.
+
 
 ## `downsample_plot`
 Default: `0.5`
+Spatial downsampling applied to the cumulative and incremental interferograms that are plotted along the top of the LiCSAlert figure.  Ensuring these are small images greatly increases the plotting speed.  This is applied after downsample_run, so the effect is compound.  
 
-Extra downsampling for plotting (applied after `downsample_run`; effective factor is the product).
+<img  alt="image" src="https://github.com/user-attachments/assets/df377ec7-de3a-443e-8d1b-73b3e512c3d9" />
+
+
 
 ## `residual_type`
 Default: `cumulative`
+At each time setp, the 
 
 Residual shown in the lower plot: `'cumulative'` or `'window'`.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e4d40623-3a3c-4cfd-95f2-a219870a701a" />
+
 
 ## `t_recalculate`
 Default: `40`
