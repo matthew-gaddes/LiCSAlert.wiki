@@ -48,11 +48,14 @@ The black vertical line (here at 2017/01/01) shows the end of the baseline stage
 
 
 
-
-End date (YYYYMMDD) of the baseline stage; monitoring starts after this.
-
 ## `figure_intermediate`
 Default: `False`
+If this is set to True, a directory of the LiCSAlert results is created for every epoch (slow).  If this is set to False, only the final epoch is created.  It is advisable to set this to False when testing different settings, and then set it to True when these have been configured so that each epoch can be explored in detail.  
+
+An example of the output when set to False (left), or True (right):
+
+<img alt="image" src="https://github.com/user-attachments/assets/99a34b18-bebb-46d3-9cff-28fd4b8c5de4" />
+ 
 
 If `True`, saves a figure for every time step (slow, many files).
 
