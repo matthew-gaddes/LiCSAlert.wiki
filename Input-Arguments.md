@@ -121,34 +121,50 @@ And with 7:
 
 
 
-Lower bound of principal components to test.
-
-## 
-
-
-Upper bound of principal components to test.
-
 ## `bootstrapping_param`
 Default: `(200, 0)`
-
-Tuple `(n_bootstrap_runs, n_nonbootstrap_runs)`.
+Tuple `(n_bootstrap_runs, n_nonbootstrap_runs)`.  At the start of the LiCSAlert algorithm, the interferograms used to calculate the PCs can be selected with or without bootstrapping.  More robust ICs are produced when bootstrapping is used.  
 
 ## `tsne_param`
 Default: `(30, 12)`
+t-SNE parameters `(perplexity, early_exaggeration)`.  
 
-t-SNE parameters `(perplexity, early_exaggeration)`.
+When ICA has been run multiple times (either with or without bootstrapping - default 200 times with bootstrapping), the ICs that are recovered (e.g. 6 ICs each run, 200 runs = 1200 ICs in total) are compared to see which ICs are recovered consistently.  The ICs can be compared in a space with as many dimensions as they have pixels, but TSNE is used to compress this into a 2D space:
+
+<img  alt="image" src="https://github.com/user-attachments/assets/a0544dd6-1220-4c26-a824-95c124c4616b" />
+
+TSNE is implemented via [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html).
+
+From these documents, perplexity:
+_The perplexity is related to the number of nearest neighborrs that is used in other manifold learning algorithms. Larger datasets usually require a larger perplexity. Consider selecting a value between 5 and 50. Different values can result in significantly different results. The perplexity must be less than the number of samples._
+
+and early_exageration:
+_Controls how tight natural clusters in the original space are in the embedded space and how much space will be between them. For larger values, the space between natural clusters will be larger in the embedded space. Again, the choice of this parameter is not very critical. If the cost function increases during initial optimization, the early exaggeration factor or the learning rate might be too high._
+
+
 
 ## `ica_param`
 Default: `(1e-2, 150)`
-
 FastICA parameters `(tolerance, max_iter)`.
 
 ## `hdbscan_param`
 Default: `(100, 10)`
-
 Clustering parameters `(min_cluster_size, min_samples)`.
 
-> Note: If this key appears twice in a dict literal, the last one wins in Python.
+Similarly to tsne_param, these parameters control the clustering, which controls the points' colours:
+
+<img  alt="image" src="https://github.com/user-attachments/assets/a0544dd6-1220-4c26-a824-95c124c4616b" />
+
+More details on the [HDBSCAN website](https://hdbscan.readthedocs.io/en/latest/parameter_selection.html#selecting-min-samples)
+
+From these documents, min_cluster_size:
+_Ideally this is a relatively intuitive parameter to select – set it to the smallest size grouping that you wish to consider a cluster. It can have slightly non-obvious effects however. _
+
+And min_samples:
+_The simplest intuition for what min_samples does is provide a measure of how conservative you want your clustering to be. The larger the value of min_samples you provide, the more conservative the clustering – more points will be declared as noise, and clusters will be restricted to progressively more dense areas._
+
+
+
 
 ## `ifgs_format`
 Default: `cum`
