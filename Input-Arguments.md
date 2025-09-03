@@ -1,3 +1,5 @@
+LiCSAlert is primarily controlled by three dictionaries that are passed to LiCSAlert_monitoring_mode():
+
 
 
 ```python
@@ -32,3 +34,134 @@ licsbas_settings = {"filtered"               : False,
 
 
 ```
+
+
+# `licsalert_settings`
+
+## `baseline_end`
+Default: `20170101`
+The time series is divided into a baseline stage and monitoring stage, with this argument setting the end of the baseline stage (and so the start of the monitoring stage).  Data in the baseline stage are used to calculate the independent components (ICs), so increasing the length of this can allow for more subtle signals to be recovered.  For studying a single volcano (and not monitoring it), setting this to the last date in the time series is advisable.  
+
+The black vertical line (here at 2017/01/01) shows the end of the baseline stage:
+
+<img alt="image" src="https://github.com/user-attachments/assets/24901dd6-9220-43db-b013-f147fd6f6962" />
+
+
+
+
+End date (YYYYMMDD) of the baseline stage; monitoring starts after this.
+
+## `figure_intermediate`
+Default: `False`
+
+If `True`, saves a figure for every time step (slow, many files).
+
+## `figure_type`
+Default: `both`
+
+How to render figures: `'window'`, `'png'`, or `'both'`.
+
+## `downsample_run`
+Default: `0.5`
+
+Spatial downsampling applied before processing to speed computation.
+
+## `downsample_plot`
+Default: `0.5`
+
+Extra downsampling for plotting (applied after `downsample_run`; effective factor is the product).
+
+## `residual_type`
+Default: `cumulative`
+
+Residual shown in the lower plot: `'cumulative'` or `'window'`.
+
+## `t_recalculate`
+Default: `40`
+
+Number of acquisitions used when recalculating lines of best fit.
+
+## `inset_ifgs_scaling`
+Default: `15`
+
+Scales the inset incremental/cumulative IFGs (smaller → larger insets).
+
+---
+
+# `icasar_settings`
+
+## `n_pca_comp_start`
+Default: `6`
+
+Lower bound of principal components to test.
+
+## `n_pca_comp_stop`
+Default: `7`
+
+Upper bound of principal components to test.
+
+## `bootstrapping_param`
+Default: `(200, 0)`
+
+Tuple `(n_bootstrap_runs, n_nonbootstrap_runs)`.
+
+## `tsne_param`
+Default: `(30, 12)`
+
+t-SNE parameters `(perplexity, early_exaggeration)`.
+
+## `ica_param`
+Default: `(1e-2, 150)`
+
+FastICA parameters `(tolerance, max_iter)`.
+
+## `hdbscan_param`
+Default: `(100, 10)`
+
+Clustering parameters `(min_cluster_size, min_samples)`.
+
+> Note: If this key appears twice in a dict literal, the last one wins in Python.
+
+## `ifgs_format`
+Default: `cum`
+
+Interferogram set: `'all'`, `'inc'` (incremental), or `'cum'` (cumulative vs first acquisition).
+
+## `sica_tica`
+Default: `sica`
+
+Selects the ICA variant.
+
+## `load_fastICA_results`
+Default: `True`
+
+Reuse cached FastICA outputs if available (faster reruns).
+
+---
+
+# `licsbas_settings`
+
+## `filtered`
+Default: `False`
+
+Use filtered LiCSBAS products if available.
+
+## `date_start`
+Default: `None`
+
+First acquisition to include (YYYYMMDD). `None` = earliest available.
+
+## `date_end`
+Default: `None`
+
+Last acquisition to include (YYYYMMDD). `None` = latest available.
+
+## `mask_type`
+Default: `licsbas`
+
+Mask source: `'dem'` or `'licsbas'`.
+
+## `crop_pixels`
+Default: `None`
+
+Crop margin in pixels (e.g., single int or `(top, right, bottom, left)` depending on your loader).
