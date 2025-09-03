@@ -170,14 +170,12 @@ _The simplest intuition for what min_samples does is provide a measure of how co
 Default: `cum'. 
 Interferogram set: `'all'`, `'inc'` (incremental), or `'cum'` (cumulative vs first acquisition).
 To calculate the ICs, the algorithm can use either the incremental 
-
 # Interferogram selection modes
 
-Given **N** SAR acquisitions `I₁, I₂, …, Iₙ` (ordered by time), these are the three common strategies to build interferograms (IFGs).
+Given **N** SAR acquisitions `I1, I2, …, IN` (ordered by time), these are three common strategies to build interferograms (IFGs).
 
 > **Mapping to settings (if applicable):**  
 > `inc` = Daisy chain • `cum` = Cumulative (relative to first) • `all` = All pairs
-
 
 ---
 
@@ -185,11 +183,8 @@ Given **N** SAR acquisitions `I₁, I₂, …, Iₙ` (ordered by time), these ar
 
 Build IFGs only between **consecutive** acquisitions.
 
-- **Pairs:**  
-  \[
-  \{(I_1,I_2), (I_2,I_3), \dots, (I_{n-1}, I_n)\}
-  \]
-- **Count:** \(N-1\)
+- **Pairs:** `{ (I1, I2), (I2, I3), …, (I{N-1}, IN) }`  
+- **Count:** `N - 1`
 
 **Example (N = 5):**  
 `(I1, I2), (I2, I3), (I3, I4), (I4, I5)`
@@ -197,6 +192,70 @@ Build IFGs only between **consecutive** acquisitions.
 ```mermaid
 graph LR
   I1 --> I2 --> I3 --> I4 --> I5
+```
+
+**Use when:** you want short temporal baselines and a simple “daisy chain” through time.
+
+---
+
+## 2) Cumulative (each vs the first)
+
+Build IFGs between the **first** acquisition and **every later** acquisition.
+
+- **Pairs:** `{ (I1, I2), (I1, I3), …, (I1, IN) }`  
+- **Count:** `N - 1`
+
+**Example (N = 5):**  
+`(I1, I2), (I1, I3), (I1, I4), (I1, I5)`
+
+```mermaid
+graph LR
+  I1 --> I2
+  I1 --> I3
+  I1 --> I4
+  I1 --> I5
+```
+
+**Use when:** you want displacement relative to a fixed reference in time (the first image).
+
+---
+
+## 3) All pairs (complete set)
+
+Build IFGs between **every distinct pair** in temporal order (`i < j`).
+
+- **Pairs:** `{ (Ii, Ij) | 1 ≤ i < j ≤ N }`  
+- **Count:** `N * (N - 1) / 2`
+
+**Example (N = 5):**  
+`(I1, I2), (I1, I3), (I1, I4), (I1, I5), (I2, I3), (I2, I4), (I2, I5), (I3, I4), (I3, I5), (I4, I5)`
+
+```mermaid
+graph LR
+  I1 --> I2
+  I1 --> I3
+  I1 --> I4
+  I1 --> I5
+  I2 --> I3
+  I2 --> I4
+  I2 --> I5
+  I3 --> I4
+  I3 --> I5
+  I4 --> I5
+```
+
+**Use when:** you want maximum temporal coverage and redundancy (at the cost of many more IFGs).
+
+---
+
+## Quick reference
+
+| Mode         | Pair rule                          | Count                  |
+|--------------|-------------------------------------|------------------------|
+| Daisy chain  | Consecutive only: `(Ik, I{k+1})`    | `N - 1`               |
+| Cumulative   | First vs each: `(I1, Ik), k=2..N`   | `N - 1`               |
+| All pairs    | All `i<j`: `(Ii, Ij)`               | `N * (N - 1) / 2`     |
+
 
 
 ## `sica_tica`
