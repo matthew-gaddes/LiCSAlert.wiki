@@ -1,1 +1,1 @@
-Welcome to the LiCSAlert wiki!
+The LiCSAlert wiki is divided into three sections.  Section 1 details installing the software, Section 2 provides a high-level guide to using LiCSAlert and interpreting the results, and Section 3 details adjusting settings and ingesting data.  
