@@ -1,11 +1,14 @@
 # Pages
 
 1. [Installation](https://github.com/matthew-gaddes/LiCSAlert/wiki/Installation)
-2. LiCSAlert_monitoring_mode()
+
+2. [Using LiCSAlert](https://github.com/matthew-gaddes/LiCSAlert/wiki/Using-LiCSAlert)
+
+3. LiCSAlert_monitoring_mode()
    - [Settings](https://github.com/matthew-gaddes/LiCSAlert/wiki/Input-Arguments)
    - [Data](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
 
-3. Adjusting settings
+4. Adjusting settings
    - [Pixel Selection]()
    - [ICASAR results]()
    - [LiCSAlert figure]()
