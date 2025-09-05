@@ -11,7 +11,7 @@
     - [licsalert_results_explorer](https://github.com/matthew-gaddes/LiCSAlert/wiki/licsalert_results_explorer())
 
 
-3. LiCSAlert_monitoring_mode()
+3. [LiCSAlert_monitoring_mode()](https://github.com/matthew-gaddes/LiCSAlert/wiki/LiCSAlert_monitoring_mode())
    - [Settings](https://github.com/matthew-gaddes/LiCSAlert/wiki/Input-Arguments)
    - [Data](https://github.com/matthew-gaddes/LiCSAlert/wiki/1:-Data-importing)
 
