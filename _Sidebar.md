@@ -8,7 +8,6 @@
     - [PCA results](https://github.com/matthew-gaddes/LiCSAlert/wiki/PCA-results)
     - [ICA results](https://github.com/matthew-gaddes/LiCSAlert/wiki/ICA-sources)
     - [LiCSAlert results per epoch](https://github.com/matthew-gaddes/LiCSAlert/wiki/LiCSAlert-results-per-epoch)
-    - [licsalert_results_explorer](https://github.com/matthew-gaddes/LiCSAlert/wiki/licsalert_results_explorer())
 
 
 3. [LiCSAlert_monitoring_mode()](https://github.com/matthew-gaddes/LiCSAlert/wiki/LiCSAlert_monitoring_mode())
