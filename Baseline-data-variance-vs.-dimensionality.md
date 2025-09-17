@@ -4,7 +4,7 @@ To perform ICA, the dimensionality of the data are first reduced using principal
 
 If the line was linear, this would suggest that all dimensions contributed equally to the variance of the data.  However, the curved nature of this shows that the first principal components capture the majority of the variance, and subsequent ones much less.  Ideally, we would like 100% of the variance to be contained in the ~10 principal components we use, but this is rarely possible in practise.  
 
-This contrasts with an temporal example, in which the curve is closer to the linear case, suggesting that a large amount of the variance of the data is listta
+This contrasts with an temporal example, in which the curve is closer to the linear case, suggesting that a large amount of the variance of theis lost when 
 
 
 <img  alt="01_pca_variance_line" src="https://github.com/user-attachments/assets/7308bf6e-0e51-44e8-b2ff-26a6632f1afd" />
