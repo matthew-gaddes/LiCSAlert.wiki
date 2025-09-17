@@ -1,1 +1,1 @@
-main one
+See the settings and data pages to use this function.  
